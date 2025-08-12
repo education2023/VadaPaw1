@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Landing Page</title>
+  <style>
+    :root{ --accent:#2563eb; --muted:#6b7280; --bg:#f8fafc; --card:#ffffff; --radius:12px; font-family:Inter,system-ui,Arial;}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:#0f172a;line-height:1.5}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .logo{font-weight:700;color:var(--accent);letter-spacing:.3px}
+    nav a{margin-left:18px;color:var(--muted);text-decoration:none;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;padding:36px 0}
+    .hero-inner{background:linear-gradient(180deg,rgba(255,255,255,0.75),rgba(255,255,255,0.9));padding:28px;border-radius:var(--radius);box-shadow:0 6px 20px rgba(16,24,40,.06)}
+    h1{font-size:clamp(26px,4vw,40px);margin:0 0 12px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{background:var(--accent);color:white;padding:12px 18px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn.secondary{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:20px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,.04)}
+    form{display:flex;gap:10px;flex-wrap:wrap}
+    input[type="email"]{padding:12px;border-radius:10px;border:1px solid #e6e9ef;min-width:220px}
+    footer{padding:26px 0;color:var(--muted);text-align:center;font-size:14px}
+    @media(min-width:900px){ .hero{grid-template-columns:1fr 420px} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">YourBrand</div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="hero-inner">
+        <h1>Build something great — fast.</h1>
+        <p class="lead">A minimalist landing page template — lightweight, responsive, and ready to customize for your product or project.</p>
+        <div class="cta">
+          <button class="btn" onclick="scrollToSignup()">Get Started</button>
+          <button class="btn secondary" onclick="alert('Learn more coming soon')">Learn More</button>
+        </div>
+
+        <div class="features" id="features" style="margin-top:22px">
+          <div class="card"><strong>Fast setup</strong><p style="color:var(--muted);margin:8px 0 0">One file to edit and deploy.</p></div>
+          <div class="card"><strong>Responsive</strong><p style="color:var(--muted);margin:8px 0 0">Looks great on mobile and desktop.</p></div>
+          <div class="card"><strong>Customizable</strong><p style="color:var(--muted);margin:8px 0 0">Change text, colors, and images easily.</p></div>
+        </div>
+      </section>
+
+      <aside class="card" style="padding:20px">
+        <h3 style="margin:0 0 10px">Join our waitlist</h3>
+        <p style="margin:0 0 12px;color:var(--muted)">Enter your email and we'll keep you posted.</p>
+        <form id="signup" onsubmit="submitForm(event)">
+          <input type="email" id="email" placeholder="you@domain.com" required />
+          <button class="btn" type="submit">Notify me</button>
+        </form>
+        <p style="margin-top:12px;color:var(--muted);font-size:13px">No spam — unsubscribe anytime.</p>
+      </aside>
+    </main>
+
+    <section id="pricing" style="margin-top:26px">
+      <div class="container">
+        <h2 style="margin:0 0 12px">Pricing</h2>
+        <div class="features">
+          <div class="card"><strong>Free</strong><p style="color:var(--muted);margin:8px 0 0">Basic features to start.</p></div>
+          <div class="card"><strong>Pro</strong><p style="color:var(--muted);margin:8px 0 0">Advanced tools and priority support.</p></div>
+          <div class="card"><strong>Enterprise</strong><p style="color:var(--muted);margin:8px 0 0">Custom solutions for teams.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      © <span id="year"></span> YourBrand — Built with ❤️
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function submitForm(e){
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      // replace with real API call if needed
+      alert(`Thanks! We'll notify ${email}`);
+      document.getElementById('signup').reset();
+    }
+    function scrollToSignup(){
+      document.getElementById('email').scrollIntoView({behavior:'smooth', block:'center'});
+      document.getElementById('email').focus();
+    }
+  </script>
+</body>
+</html>
